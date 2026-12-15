@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Maya: Kaidah Kebahasaan Cerpen</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0d1f2a;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+#st{position:relative;background:#eef3f6;color:#10242f;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.3;display:grid;grid-template-rows:5.8em 1fr 4.4em;overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:.25em solid #f59e0b;outline-offset:.1em}
+#hd{display:flex;align-items:center;gap:1.2em;padding:0 1.5em;background:#0b3b4a;color:#fff}
+#hd h1{font-size:1.55em;margin:0;white-space:nowrap}
+#chips{display:flex;gap:.5em;flex:1;justify-content:center}
+.ch{font-size:1.05em;padding:.35em .7em;border-radius:2em;border:.12em solid #7fb4c3;color:#cfe8ef;white-space:nowrap}
+.ch.dn{background:#2bb673;border-color:#2bb673;color:#06281a;font-weight:700}
+.ch.cu{border-color:#fff;color:#fff;font-weight:700}
+#pg{width:13em;font-size:1.05em}
+#pg b{display:block;margin-bottom:.3em}
+#bar{height:1em;background:#06242d;border-radius:1em;overflow:hidden}
+#bar i{display:block;height:100%;background:#2bb673;transition:width .4s}
+#mn{display:grid;grid-template-columns:22em 1fr 28em;gap:1em;padding:1em;min-height:0}
+.pn{background:#fff;border:.1em solid #b8c8d2;border-radius:.8em;padding:1em;overflow:auto;min-height:0}
+.pn h2{font-size:1.2em;margin:.2em 0 .5em;color:#0b3b4a}
+.sb{display:flex;align-items:center;gap:.6em;width:100%;text-align:left;padding:.5em .7em;margin-bottom:.4em;background:#f3f8fa;border:.12em solid #9db6c2;border-radius:.6em;font-size:1.08em;min-height:2.5em}
+.sb.on{background:#0b6e7f;color:#fff;border-color:#0b6e7f;font-weight:700}
+.dot{width:1em;height:1em;border-radius:50%;flex:none;border:.12em solid #fff;box-shadow:0 0 0 .1em #5a7380}
+#sll{display:block;font-size:1.08em;margin-bottom:.2em}
+#sl{width:100%;height:2em;accent-color:#0b6e7f;margin:0 0 .6em}
+.pb{display:block;width:100%;padding:.65em;font-size:1.15em;font-weight:700;background:#12355b;color:#fff;border:0;border-radius:.6em;margin-bottom:.4em}
+.pb.off{background:#7c8f9a}
+.rb{display:block;width:100%;padding:.5em;font-size:1.05em;background:#fff;border:.12em solid #5a7380;border-radius:.6em}
+#tx .lg{font-size:1.1em;padding:.5em .8em;border-radius:.6em;background:#eef3f6;margin-bottom:.8em}
+#tx p{margin:0 0 .45em;display:flex;gap:.6em;font:1.45em/1.75 Georgia,"Times New Roman",serif}
+#tx p small{font:700 .6em system-ui,sans-serif;color:#4a6572;min-width:1.5em;padding-top:1.1em}
+#tx p span.t{flex:1}
+.w{padding:.05em .18em;border-radius:.3em;cursor:pointer;border-bottom:.15em solid transparent}
+.w:hover{background:#e3edf2;border-color:#9db6c2}
+.hit,.ok{font-weight:700;border-bottom-style:solid}
+.no{outline:.12em dashed #b91c1c;color:#8a1010;text-decoration:line-through}
+.hint{font-size:1.1em;color:#37505c;margin:.3em 0 .8em}
+.big{font-size:2.6em;font-weight:800;line-height:1.1}
+.big span{font-size:.4em;font-weight:600;color:#10242f}
+.bar{height:.9em;background:#dbe5ea;border-radius:1em;overflow:hidden;margin:.4em 0}
+.bar i{display:block;height:100%}
+#rt p{font-size:1.08em;margin:.3em 0}
+.chp{display:inline-block;font-size:1em;padding:.1em .5em;border-radius:.4em;margin:.15em .2em .15em 0;font-weight:600}
+.mt{width:100%;border-collapse:collapse;font-size:1.02em;margin-bottom:.6em}
+.mt th,.mt td{padding:.35em .3em;border-bottom:.08em solid #d3dee4;text-align:center}
+.mt th{font-size:.95em;color:#37505c}.mt td:first-child,.mt th:first-child{text-align:left}
+.mt td.cur{background:#fff3c4;font-weight:700}
+#ft{display:flex;align-items:center;gap:.8em;padding:0 1.5em;background:#fff;border-top:.15em solid #b8c8d2;font-size:1.3em}
+#ft b{flex:none;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.9em}
+#md{position:absolute;inset:0;background:rgba(6,36,45,.82);display:none;align-items:center;justify-content:center;z-index:5}
+#md.on{display:flex}
+#md .bx{background:#fff;width:84em;max-height:50em;overflow:auto;border-radius:1em;padding:1.6em 2em;font-size:1.05em}
+#md h2{margin:0 0 .5em;font-size:1.8em;color:#0b3b4a}
+#md td,#md th{padding:.5em;border-bottom:.08em solid #d3dee4;text-align:left;vertical-align:top}
+#md small{display:block;color:#37505c;font-weight:400;font-size:.9em}
+#md .pb{width:auto;display:inline-block;padding:.6em 1.6em;margin-top:.8em}
+</style>
+</head>
+<body>
+<div id="st"></div>
+<script>
+const TL={
+T:{n:'Penanda Waktu',k:'Konjungsi temporal',c:'#1d4ed8',bg:'#dbe7ff',d:'Penghubung urutan waktu (lalu, kemudian, ketika, sejak) yang membuat alur peristiwa runtut.'},
+A:{n:'Pemindai Aksi',k:'Verba aksi',c:'#b91c1c',bg:'#fde0e0',d:'Kata kerja tindakan fisik yang menggerakkan peristiwa dan menghidupkan adegan.'},
+D:{n:'Penangkap Dialog',k:'Kalimat langsung',c:'#15803d',bg:'#d6f3df',d:'Ucapan tokoh dalam tanda petik yang menampilkan watak dan konflik.'},
+S:{n:'Lensa Citraan',k:'Kata sifat dan citraan',c:'#7e22ce',bg:'#ecdcfb',d:'Kata sifat yang membangun gambaran suasana lewat indra penglihatan, pendengaran, dan perasaan.'},
+M:{n:'Detektor Majas',k:'Majas',c:'#92400e',bg:'#fde9c4',d:'Gaya bahasa kiasan (simile, metafora, personifikasi) yang mempertajam makna.'}};
+const TX=[
+{t:'Cerpen: Hujan di Terminal',s:[
+'Sore itu hujan {S:deras} {A:mengguyur} terminal kecil di ujung kota.',
+'Rani {A:duduk} di bangku {S:tua} yang {S:basah} sambil {A:memeluk} tasnya erat-erat.',
+'{M:Hatinya seperti kapal tanpa pelabuhan}, {A:terombang-ambing} di antara pergi dan bertahan.',
+'{T:Sebelumnya}, ia {A:bertengkar} dengan ayahnya di dapur yang {S:sempit}.',
+'{D:“Kalau kamu pergi, jangan harap bisa pulang,”} kata ayahnya waktu itu.',
+'{T:Kemudian} Rani {A:membanting} pintu dan {A:berlari} menembus malam yang {S:dingin}.',
+'{T:Kini} bus terakhir {A:datang} dengan lampu {S:kuning} yang {S:redup}.',
+'{D:“Mau ke mana, Dik?”} tanya sopir {T:ketika} Rani {A:naik}.']},
+{t:'Cerpen: Layang-Layang Kakek',s:[
+'Pagi itu Dimas {A:berlari} ke lapangan sambil {A:membawa} layang-layang {S:merah} buatan kakeknya.',
+'Angin {S:kencang} {A:menampar} wajahnya, {M:seakan-akan ingin mengajaknya terbang}.',
+'{D:“Pegang talinya yang kuat, Le,”} pesan kakek {T:sebelum} Dimas {A:melepaskan} benang.',
+'{T:Lalu} layang-layang itu {A:melambung} tinggi ke langit yang {S:biru}.',
+'Dimas {A:tertawa} {S:riang}; {M:dadanya terasa seluas lapangan itu}.',
+'{T:Tiba-tiba} tali {A:putus} dan layang-layang {A:melayang} menjauh.',
+'Dimas {A:terdiam}, matanya {S:berkaca-kaca} {T:sementara} kakek {A:mengusap} kepalanya.',
+'{D:“Layangan boleh hilang, yang penting kamu berani menerbangkannya,”} ujar kakek {T:setelah} {A:tersenyum}.']},
+{t:'Berita: Banjir (pembanding)',s:[
+'Banjir {A:merendam} tiga kelurahan di Kecamatan Sukamaju pada Senin (14/12).',
+'Ketinggian air {A:mencapai} 80 sentimeter {T:setelah} tanggul {A:jebol}.',
+'Sebanyak 450 warga {A:mengungsi} ke balai desa.',
+'Kepala BPBD, Rudi Hartono, {A:mengatakan} petugas {A:menyalurkan} bantuan {T:sejak} pagi.',
+'{D:“Kami mendirikan dua posko darurat,”} kata Rudi.',
+'Air {A:surut} {T:setelah} hujan {A:reda} pada malam hari.',
+'Pemerintah daerah {A:menargetkan} perbaikan tanggul rampung dalam dua pekan.']}];
+function parse(s){const r=/\{([TASDM]):([^}]+)\}|[^\s{]+/g;let m,o=[];while(m=r.exec(s))o.push(m[1]?{g:m[1],w:m[2]}:{g:null,w:m[0]});return o}
+TX.forEach(x=>x.p=x.s.map(parse));
+const K=Object.keys(TL),ST=['Bahan','Alat','Variabel','Pindai','Tandai','Simpulan'];
+const $=s=>document.querySelector(s),st=$('#st');
+const init=()=>({x:null,k:null,n:8,tv:false,runs:{},scn:'',mk:{},b:0,s:0,fin:false});
+let S=init(),M=['i','Mulai dari langkah 1: pilih bahan bacaan di panel kiri.'];
+st.innerHTML=`<div id="hd"><h1>Lab Maya: Kaidah Cerpen</h1><div id="chips"></div><div id="pg"></div></div>
+<div id="mn"><div class="pn" id="lf"><h2>1. Pilih bahan</h2><div id="bx"></div><h2>2. Pilih alat</h2><div id="ax"></div><h2>3. Atur variabel</h2><label id="sll" for="sl"></label><input id="sl" type="range" min="3" max="8" value="8"><button class="pb" id="run">4. Jalankan pindai</button><button class="rb" id="rs">Atur ulang</button></div>
+<div class="pn" id="tx"></div><div class="pn" id="rt"></div></div><div id="ft"></div><div id="md"></div>`;
+function fit(){const w=Math.min(innerWidth,innerHeight*16/9);st.style.width=w+'px';st.style.height=w*9/16+'px';st.style.fontSize=w/100+'px'}
+addEventListener('resize',fit);
+const key=()=>`${S.x}|${S.k}|${S.n}`;
+const act=()=>S.x!=null&&S.k!=null&&S.scn===key();
+const clean=w=>w.replace(/[.,;!?]+$/,'');
+function cnt(x,k,n){let f=0,w=[];TX[x].p.slice(0,n).forEach(s=>s.forEach(t=>{if(t.g==k){f++;w.push(clean(t.w))}}));return{f,w}}
+function cv(k){const a=[0,1].map(x=>S.runs[x+k]).filter(Boolean),b=S.runs[2+k];return{c:a.length?a.reduce((s,r)=>s+r.v,0)/a.length:null,b:b?b.v:null}}
+const canCmp=()=>K.some(k=>{const v=cv(k);return v.c!=null&&v.b!=null});
+function done(){return[S.x!=null,S.k!=null,S.tv,Object.keys(S.runs).length>0,S.b+S.s>=3,S.fin]}
+function msg(t,m){M=[t,m];rFt()}
+function rFt(){const c={ok:'#15803d',bad:'#b91c1c',i:'#0b6e7f'}[M[0]],ic={ok:'✔',bad:'✖',i:'i'}[M[0]];$('#ft').innerHTML=`<b style="background:${c}">${ic}</b><span>${M[1]}</span>`}
+function rHd(){const d=done(),p=Math.round(d.filter(Boolean).length/6*100),cu=d.indexOf(false);
+$('#chips').innerHTML=ST.map((n,i)=>`<span class="ch ${d[i]?'dn':i==cu?'cu':''}">${i+1} ${n}</span>`).join('');
+$('#pg').innerHTML=`<b>Progres ${p}%</b><div id="bar"><i style="width:${p}%"></i></div>`}
+function rSel(){
+$('#bx').innerHTML=TX.map((x,i)=>`<button class="sb ${S.x===i?'on':''}" data-x="${i}" aria-pressed="${S.x===i}">${x.t}</button>`).join('');
+$('#ax').innerHTML=K.map(k=>`<button class="sb ${S.k===k?'on':''}" data-k="${k}" aria-pressed="${S.k===k}"><i class="dot" style="background:${TL[k].c}"></i>${TL[k].n}</button>`).join('');
+$('#sll').textContent=`Jumlah kalimat diamati: ${S.n}`}
+function rTx(){const el=$('#tx');
+if(S.x==null){el.innerHTML='<p class="hint" style="display:block;font:1.3em system-ui">Pilih bahan bacaan di panel kiri. Teks akan muncul di meja bedah ini.</p>';return}
+const a=act(),lg=S.k?`<div class="lg"><b style="color:${TL[S.k].c}">${TL[S.k].k}:</b> ${TL[S.k].d} Klik kata untuk menandai, atau jalankan pindai.</div>`:'<div class="lg">Pilih alat (langkah 2) agar kamu bisa menandai kata pada teks.</div>';
+el.innerHTML=`<h2>Meja bedah: ${TX[S.x].t}</h2>${lg}`+TX[S.x].p.slice(0,S.n).map((s,i)=>`<p><small>${i+1}</small><span class="t">`+s.map((t,j)=>{
+let c='w',sy='';const m=S.mk[`${S.x}|${S.k}|${i}|${j}`];
+if(a&&t.g==S.k)c+=' hit';else if(m===1)c+=' ok';else if(m===0)c+=' no';
+if(c.includes('hit')||c.includes('ok'))sy=`style="background:${TL[S.k].bg};border-color:${TL[S.k].c}"`;
+return`<span class="${c}" ${sy} data-s="${i}" data-t="${j}">${t.w}</span>`}).join(' ')+'</span></p>').join('')}
+function rRt(){let h='<h2>Hasil pengamatan</h2>';
+if(S.x==null||S.k==null)h+='<p class="hint">Pilih bahan dan alat, lalu jalankan pindai atau tandai kata sendiri.</p>';
+else{const T=TL[S.k];
+if(act()){const c=cnt(S.x,S.k,S.n),r=S.runs[S.x+S.k];
+h+=`<div class="big" style="color:${T.c}">${c.f} <span>${T.k} dalam ${S.n} kalimat</span></div><div class="bar"><i style="width:${Math.min(100,r.v/3*100)}%;background:${T.c}"></i></div><p>Kerapatan: <b>${r.v.toFixed(2)}</b> per kalimat</p><div>${c.w.map(w=>`<span class="chp" style="background:${T.bg};color:#10242f;border:.1em solid ${T.c}">${w}</span>`).join('')||'<p class="hint">Tidak ada yang ditemukan.</p>'}</div>`}
+else h+='<p class="hint">Belum dipindai dengan pengaturan ini. Tekan “Jalankan pindai”.</p>';
+h+=`<p>Tandaanmu: tepat <b>${S.b}</b>, belum tepat <b>${S.s}</b></p>`}
+h+='<h2>Perbandingan (per kalimat)</h2><table class="mt"><tr><th>Alat</th><th>Cerpen 1</th><th>Cerpen 2</th><th>Berita</th></tr>'+K.map(k=>`<tr><td><i class="dot" style="background:${TL[k].c};display:inline-block;vertical-align:middle"></i> ${TL[k].n.split(' ')[1]}</td>`+[0,1,2].map(x=>{const r=S.runs[x+k];return`<td class="${S.x===x&&S.k===k?'cur':''}">${r?r.v.toFixed(2):'–'}</td>`}).join('')+'</tr>').join('')+'</table>';
+h+=`<button class="pb ${done().slice(0,5).every(Boolean)&&canCmp()?'':'off'}" id="cb">5. Susun kesimpulan</button>`;
+$('#rt').innerHTML=h}
+function all(){rHd();rSel();rTx();rRt();rFt()}
+function verdict(c,b){if(c==null||b==null)return['belum diuji',0];const d=c-b;return d>.25?['lebih rapat di cerpen: kaidah khas cerpen',1]:d<-.25?['lebih rapat di berita: bukan ciri khas cerpen',0]:['hampir sama di kedua teks: tidak membedakan',0]}
+function conclude(){S.fin=true;let khas=[];
+const rows=K.map(k=>{const v=cv(k),r=verdict(v.c,v.b);if(r[1])khas.push(TL[k].k);
+return`<tr><td><b>${TL[k].k}</b><small>${TL[k].d}</small></td><td>${v.c==null?'–':v.c.toFixed(2)}</td><td>${v.b==null?'–':v.b.toFixed(2)}</td><td>${r[0]}</td></tr>`}).join('');
+$('#md').innerHTML=`<div class="bx"><h2>Kesimpulan eksperimen</h2><table style="width:100%;border-collapse:collapse;font-size:1em"><tr><th>Kaidah</th><th>Cerpen</th><th>Berita</th><th>Hasil bacaan data</th></tr>${rows}</table><p style="font-size:1.15em"><b>Simpulan:</b> ${khas.length?'berdasarkan datamu, kaidah kebahasaan yang menonjol pada cerpen adalah '+khas.join(', ')+'.':'belum ada kaidah yang terbukti membedakan cerpen dari berita. Uji alat lain pada cerpen dan berita.'} Cerpen menyusun cerita lewat urutan waktu, tindakan, dialog tokoh, dan bahasa yang menggambarkan suasana.</p><button class="pb" id="cl">Tutup</button></div>`;
+$('#md').classList.add('on');rHd();msg('ok','Kesimpulan tersusun. Kamu bisa menguji alat lain lalu menyusunnya lagi.')}
+function sel(r){S.scn='';rSel();rTx();rRt();rHd()}
+st.addEventListener('click',e=>{
+const w=e.target.closest('.w'),b=e.target.closest('button'),md=e.target.id==='md';
+if(md){$('#md').classList.remove('on');return}
+if(w){
+if(S.k==null){msg('bad','Pilih alat terlebih dahulu (langkah 2), baru tandai kata.');return}
+const si=+w.dataset.s,ti=+w.dataset.t,t=TX[S.x].p[si][ti],kk=`${S.x}|${S.k}|${si}|${ti}`,nm=clean(t.w);
+if(act()){msg('i',t.g?`“${nm}” termasuk ${TL[t.g].k}.`:`“${nm}” bukan ciri kaidah apa pun di teks ini.`);return}
+if(S.mk[kk]!==undefined){msg('i','Kata ini sudah kamu tandai.');return}
+const ok=t.g==S.k;S.mk[kk]=ok?1:0;ok?S.b++:S.s++;
+msg(ok?'ok':'bad',ok?`Tepat! “${nm}” termasuk ${TL[S.k].k}.`:t.g?`Belum tepat: “${nm}” bukan ${TL[S.k].k}; kata ini termasuk ${TL[t.g].k}.`:`Belum tepat: “${nm}” tidak termasuk ciri kaidah apa pun di teks ini.`);
+rTx();rRt();rHd();return}
+if(!b)return;
+if(b.dataset.x!==undefined){S.x=+b.dataset.x;const m=TX[S.x].p.length,sl=$('#sl');sl.max=m;if(S.n>m)S.n=m;sl.value=S.n;sel();msg('i',`Bahan dipilih: ${TX[S.x].t}. Sekarang pilih alat.`)}
+else if(b.dataset.k){S.k=b.dataset.k;sel();msg('i',`${TL[S.k].n}: ${TL[S.k].d}`)}
+else if(b.id==='run'){if(S.x==null||S.k==null){msg('bad','Pilih bahan (langkah 1) dan alat (langkah 2) sebelum menjalankan pindai.');return}
+const c=cnt(S.x,S.k,S.n);S.runs[S.x+S.k]={f:c.f,n:S.n,v:c.f/S.n};S.scn=key();rTx();rRt();rHd();
+msg('ok',`${TL[S.k].n} menemukan ${c.f} ${TL[S.k].k.toLowerCase()} dalam ${S.n} kalimat. Bandingkan dengan teks lain.`)}
+else if(b.id==='rs'){S=init();const sl=$('#sl');sl.max=8;sl.value=8;$('#md').classList.remove('on');all();msg('i','Eksperimen diatur ulang. Mulai lagi dari langkah 1.')}
+else if(b.id==='cb'){const d=done();
+if(!d.slice(0,5).every(Boolean)){msg('bad','Selesaikan dulu langkah: '+ST.filter((n,i)=>i<5&&!d[i]).join(', ')+'.')}
+else if(!canCmp())msg('bad','Pindai alat yang sama pada satu cerpen dan pada teks berita agar bisa dibandingkan.');
+else conclude()}
+else if(b.id==='cl')$('#md').classList.remove('on')});
+$('#sl').addEventListener('input',e=>{const had=S.x!=null&&S.k!=null&&S.runs[S.x+S.k];S.n=+e.target.value;S.tv=true;S.scn='';$('#sll').textContent=`Jumlah kalimat diamati: ${S.n}`;rTx();rRt();rHd();
+msg('i',had?`Variabel berubah menjadi ${S.n} kalimat. Jalankan pindai lagi untuk hasil baru.`:`Kamu mengamati ${S.n} kalimat. Jalankan pindai untuk melihat hasilnya.`)});
+fit();all();
+</script>
+</body>
+</html>
